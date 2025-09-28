@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Generate OTP - Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card" role="main">
+    <h1>Generate OTP (One-Time Password)</h1>
+    <p class="lead">Click <strong>Generate</strong> to create a 6-digit OTP. It expires in 2 minutes.</p>
+
+    <div class="otp-row">
+      <div class="otp-box">
+        <div id="otpDisplay" class="otp-code" aria-live="polite">------</div>
+      </div>
+      <div class="controls">
+        <button id="generateBtn" class="primary">Generate</button>
+        <button id="copyBtn" title="Copy OTP">Copy</button>
+      </div>
+    </div>
+
+    <div class="meta">
+      <div>Expires in <span id="timer">--:--</span></div>
+      <div style="font-size:13px">Attempts left: <span id="attempts">3</span></div>
+    </div>
+
+    <div>
+      <label for="otpInput" style="display:block;margin-bottom:6px;color:var(--muted);font-size:13px">Enter OTP to verify</label>
+      <div class="verify-row">
+        <input id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="Enter OTP" aria-label="Enter OTP" />
+        <button id="verifyBtn">Verify</button>
+      </div>
+      <div id="msg" class="message" role="status" aria-live="polite"></div>
+    </div>
+
+    <footer>
+      Simple client-side demo. For production, generate and validate OTPs server-side and send via SMS/Email.
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
